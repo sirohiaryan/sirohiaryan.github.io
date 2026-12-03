@@ -2,283 +2,207 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aryan Sirohi</title>
-<meta name="description" content="Aryan Sirohi: full-stack and mobile developer building Flutter apps, Node/Python backends and production AI agents.">
+<meta name="description" content="Aryan Sirohi: technical product manager. I build and I manage: UI, engineering, AI, clients and teams, end to end.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap">
 <style>
-  :root {
-    --bg: #fbfaf7; --surface: #ffffff; --text: #1c1b19; --muted: #6b6760;
-    --line: #e7e3dc; --accent: #c2410c; --accent-soft: #fff1e8; --chip: #f2efe9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141312; --surface: #1c1b19; --text: #ece9e4; --muted: #a29d95;
-      --line: #2e2c29; --accent: #fb923c; --accent-soft: #2a1d14; --chip: #262422;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141312; --surface: #1c1b19; --text: #ece9e4; --muted: #a29d95;
-    --line: #2e2c29; --accent: #fb923c; --accent-soft: #2a1d14; --chip: #262422;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  nav .brand { font-family: Fraunces, serif; font-weight: 600; font-size: 18px; color: var(--text); }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
-  nav ul a { color: var(--muted); }
-  header { padding: 88px 0 56px; }
-  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); letter-spacing: .02em; }
-  h1 { font-family: Fraunces, serif; font-weight: 600; font-size: clamp(36px, 7vw, 56px); line-height: 1.08; margin: 12px 0 20px; letter-spacing: -.01em; }
-  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
-  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 500; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { text-decoration: none; filter: brightness(1.05); }
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 28px; margin: 0 0 8px; }
-  .sub { color: var(--muted); margin: 0 0 32px; }
-  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-  .stack-grid div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  .stack-grid h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
-  .stack-grid p { margin: 0; font-size: 14px; color: var(--muted); }
-  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; margin-bottom: 24px; }
-  .project .kind { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-  .project h3 { font-family: Fraunces, serif; font-weight: 600; font-size: 22px; margin: 6px 0 10px; line-height: 1.25; }
-  .project > p { margin: 0 0 16px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
-  .chips li { background: var(--chip); border-radius: 6px; padding: 3px 9px; font-size: 13px; font-family: "JetBrains Mono", monospace; }
-  .project h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; font-weight: 600; }
-  .project ul.pts { margin: 0; padding-left: 20px; }
-  .project ul.pts li { margin-bottom: 6px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
-  .stat { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
-  .stat b { display: block; font-family: Fraunces, serif; font-size: 22px; color: var(--accent); line-height: 1.2; }
-  .stat span { font-size: 13px; color: var(--muted); }
-  .todo { background: #fde68a; color: #713f12; border-radius: 4px; padding: 0 5px; font-family: "JetBrains Mono", monospace; font-size: .85em; }
-  footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  .theme-toggle { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 4px 8px; cursor: pointer; font: inherit; font-size: 13px; }
-  @media (max-width: 560px) {
-    nav ul { gap: 14px; }
-    nav ul li.hide-sm { display: none; }
-    header { padding: 56px 0 40px; }
-    .project { padding: 20px; }
-  }
+:root{--bg:#FAF8F2;--panel:#F2EFE6;--fg:#202329;--mute:#5f6068;--line:#D5D2CA;--acc:#B80720;--gold:#8E6421;
+  --d:"DM Serif Display",Georgia,serif;--b:Manrope,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202126;--fg:#ecebe6;--mute:#a7a8ad;--line:#37383e;--acc:#ff6b78;--gold:#d9ab5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202126;--fg:#ecebe6;--mute:#a7a8ad;--line:#37383e;--acc:#ff6b78;--gold:#d9ab5c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+main{max-width:900px;margin:auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,64px);margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:30px;margin:56px 0 12px;border-top:1px solid var(--line);padding-top:28px;scroll-margin-top:64px}
+h3{font-size:21px;margin:30px 0 8px;scroll-margin-top:64px}
+p{margin:0 0 12px;max-width:72ch} p.m{color:var(--mute)} a{color:var(--acc)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:24px 0 8px}
+.avatar{width:112px;height:112px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,var(--acc),var(--gold),var(--acc))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--d);font-size:40px;color:var(--fg)}
+.lead{font-family:var(--d);font-size:clamp(22px,3.4vw,28px);line-height:1.3;margin:22px 0 14px;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;border-radius:50px;padding:9px 20px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--fg)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 18px;overflow-x:auto;padding:12px 0;margin:28px 0 0;white-space:nowrap;font-size:14px;font-weight:600;align-items:center}
+nav a{text-decoration:none}
+nav button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:20px;color:var(--mute);font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
+
+.scroll{overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700;width:22%;min-width:120px}
+ul,ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:7px} li ul{margin-top:6px}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;margin:10px 0 16px}
+.note p:last-child{margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:20px;padding:0 8px;margin-right:6px;color:var(--mute)}
+.tag.red{color:var(--acc);border-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px}
+.stat{background:var(--panel);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--d);font-weight:400;font-size:26px;color:var(--acc);line-height:1.15}
+.stat span{font-size:13px;color:var(--mute)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:600px){
+  .cover{grid-template-columns:1fr;gap:16px}
+  .avatar{width:84px;height:84px} .avatar div{font-size:30px}
+  td:first-child{width:auto;min-width:96px}
+}
 </style>
 </head>
 <body>
+<main>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#">Aryan Sirohi</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li class="hide-sm"><a href="#stack">Stack</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">◐</button></li>
-    </ul>
+<section class="cover">
+  <div class="avatar"><div>AS</div></div>
+  <div>
+    <p class="eyebrow">Portfolio · Technical product manager</p>
+    <h1>Aryan Sirohi</h1>
+    <p class="m" style="margin:0">I build, and I manage. UI, engineering, AI, clients and team, end to end.</p>
   </div>
+</section>
+
+<p class="lead">I'm a product manager who can build what I spec, and I make sure every step is checked before the next one starts.</p>
+<p>I run products from the first client call to the store release: scoping, specs, design reviews, sprints, QA and launch. Because I also design, write production code and build AI agents, I know what's hard, what's cheap and what's risky before anyone starts, so the plan holds.</p>
+<ul class="chips">
+  <li>esMagico</li><li>BITS Pilani</li><li>Founder, Custos Carson</li>
+</ul>
+<div class="actions">
+  <a class="btn red" href="#work">See the work</a>
+  <a class="btn" href="https://github.com/sirohiaryan" target="_blank" rel="noopener">GitHub</a>
+</div>
+
+<nav aria-label="Contents">
+  <a href="#skills">Skills</a><a href="#work">Work</a><a href="#nutrikorner">Tata NutriKorner</a><a href="#mahjong">Mahjong Circle</a><a href="#how">How I work</a>
+  <button id="themeBtn" aria-label="Toggle light or dark">Light / Dark</button>
 </nav>
 
-<header>
-  <div class="wrap">
-    <div class="eyebrow">Full-stack &amp; mobile developer · AI agents</div>
-    <h1>I ship mobile apps, backends, and AI agents that hold up in production.</h1>
-    <p class="lede">
-      I build end to end: Flutter apps from Figma, Node and Python services behind them,
-      and LLM agents with the evals, cost controls and guardrails they need to go live.
-      I work at a product agency, shipping client products across commerce, community, wellness and AI hiring.
-      <span class="todo">[TODO: years of experience, location]</span>
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#work">See my work</a>
-      <a class="btn" href="https://github.com/sirohiaryan" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</header>
+<h2 id="skills">What I bring</h2>
+<p class="m">Four hats, one person. I switch between them every day.</p>
+<div class="scroll"><table><thead><tr><th>Area</th><th>Skills</th></tr></thead><tbody>
+<tr><td>Design</td><td>User research and journey mapping, information architecture, user flows, low-fi wireframing, high-fidelity mockups in Figma, interactive prototyping (Figma and Claude Design), design systems and tokens, Figma Dev Mode handoff, usability testing, and UX review against the build.</td></tr>
+<tr><td>Build</td><td>PRDs and technical specs, API contract design (Swagger / OpenAPI), data modelling, system architecture, hands-on Flutter, Node and Python, Postgres, Docker and CI/CD, release planning, smoke and regression testing, and Play Store and TestFlight builds.</td></tr>
+<tr><td>AI</td><td>Defining what the AI should and shouldn't do, RAG and agent workflows (LangGraph), prompt design, golden datasets and evals, LLM-as-judge, cost and latency budgets, guardrails, and benchmarking before launch.</td></tr>
+<tr><td>Manage</td><td>Client communication and expectation setting, scoping and prioritisation, sprint planning, specs for the team, QA triage, stakeholder status reports, and release ownership.</td></tr>
+</tbody></table></div>
 
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
-    <p class="sub">Client projects, described without confidential details.</p>
+<h2 id="work">Work</h2>
+<p class="m">Two products I've taken end to end at esMagico.</p>
 
-    <article class="project">
-      <div class="kind">E-commerce · Mobile · AI agent</div>
-      <h3>AI shopping assistant for a health-food store app</h3>
-      <p>
-        A Flutter shopping app on top of a Shopify store, with a NestJS backend and a chat-and-voice
-        shopping assistant that can search, recommend, answer recipe questions and manage the cart.
-        I was one of two main developers. I built the whole AI agent and most of the app's UI.
-      </p>
-      <ul class="chips">
-        <li>Flutter</li><li>Riverpod</li><li>NestJS</li><li>Postgres</li><li>Redis</li>
-        <li>FastAPI</li><li>LangGraph</li><li>Gemini</li><li>Milvus</li><li>Docker</li><li>GitHub Actions</li>
-      </ul>
-      <h4>What I built</h4>
-      <ul class="pts">
-        <li>A streaming (SSE) FastAPI agent with 17 tools, hybrid vector + keyword product search, an hourly catalog indexer, product attributes extracted from images, and a recipe knowledge base.</li>
-        <li>App screens built from Figma: home, product, search, cart, loyalty, referrals, reviews, wishlist, re-order, order tracking, and the chat and voice UI.</li>
-        <li>Backend APIs for search ranking, order-history recommendations, loyalty, reviews, referrals and bulk cart, plus a checkout migration when the old provider ignored discount codes.</li>
-      </ul>
-      <h4>Decisions that mattered</h4>
-      <ul class="pts">
-        <li><b>Cost control:</b> a small model by default, a shortcut that skips the model for plain product lookups, prompt caching, daily and monthly budgets that fall back to plain search, and a kill switch.</li>
-        <li><b>Safety:</b> personal data masked before it reaches the model, user and cart IDs taken from the request rather than the model, confirmation before destructive cart actions, and a grounding check that catches claims of actions that never happened.</li>
-        <li><b>Cart that feels instant:</b> optimistic updates with a 400 ms debounce and rollback if the server refuses a change.</li>
-      </ul>
-      <div class="stats">
-        <div class="stat"><b>0.98</b><span>search hit@5 on eval set</span></div>
-        <div class="stat"><b>~40% less</b><span>cost per chat after tuning</span></div>
-        <div class="stat"><b>25 → 15</b><span>model calls per 12-turn chat</span></div>
-        <div class="stat"><b>5.3 MB → 31 KB</b><span>animated asset size</span></div>
-      </div>
-    </article>
+<!-- ============ NUTRIKORNER ============ -->
+<h3 id="nutrikorner">Tata NutriKorner</h3>
+<p class="eyebrow">E-commerce · Mobile · AI shopping assistant · 2026</p>
+<p>A health-food shopping app on Android and iOS, built on a Shopify store, with an AI shopping assistant called Sprout that shoppers can chat or talk to. Shoppers browse by their pincode's warehouse, use coupons and loyalty coins, re-order, and pay through a hosted checkout.</p>
 
-    <article class="project">
-      <div class="kind">Community platform · Full-stack · RAG</div>
-      <h3>Members' app for a mahjong club, with an AI tutor and live scoring</h3>
-      <p>
-        A monorepo with an Express API, a React admin panel and a Flutter app. Members book events,
-        join waitlists, read articles, learn the game and record scores. Admins run events and bulk email.
-        I started the repo and I'm its top contributor, building features across all three layers.
-      </p>
-      <ul class="chips">
-        <li>Flutter</li><li>Express</li><li>Prisma</li><li>Postgres + pgvector</li><li>React 19</li>
-        <li>TanStack Query</li><li>Tailwind</li><li>Gemini</li><li>fastembed</li><li>Novu</li>
-      </ul>
-      <h4>What I built</h4>
-      <ul class="pts">
-        <li><b>AI tutor (RAG):</b> local embeddings, an open-source reranker and pgvector in the existing database, with no paid embedding or rerank APIs.</li>
-        <li><b>Score recorder:</b> a framework-free scoring engine that stores only the facts of each hand and replays them on every read, so editing or deleting a hand rescores the game automatically. Tables are joined with codes and there is a live leaderboard.</li>
-        <li>An admin overhaul for events, bookings and waitlists, plus a full Figma redesign with design tokens and a subsetted font for the tile glyphs.</li>
-      </ul>
-      <h4>Decisions that mattered</h4>
-      <ul class="pts">
-        <li><b>Add-only migrations:</b> new columns, enum values or tables only, so the live app never breaks.</li>
-        <li><b>Rate limits per member, not per IP,</b> because a whole venue scoring at once shares one IP.</li>
-        <li><b>Reliable bulk email:</b> found that fast sends were silently rejected even though the API returned success, then fixed it by pacing sends and checking delivery for each message.</li>
-      </ul>
-      <div class="stats">
-        <div class="stat"><b>100%</b><span>tutor retrieval hit@5</span></div>
-        <div class="stat"><b>0.91</b><span>MRR on 58 questions</span></div>
-        <div class="stat"><b>1,038</b><span>backend tests passing</span></div>
-      </div>
-    </article>
+<div class="stats">
+  <div class="stat"><b>0.98</b><span>search hit@5 on the eval set</span></div>
+  <div class="stat"><b>−40%</b><span>cost per AI chat after tuning</span></div>
+  <div class="stat"><b>25 → 15</b><span>model calls per 12-turn chat</span></div>
+  <div class="stat"><b>54 → 56</b><span>eval cases passing, at lower cost</span></div>
+</div>
 
-    <article class="project">
-      <div class="kind">AI evaluation · Voice agents</div>
-      <h3>Benchmark kit for multilingual voice-calling agents</h3>
-      <p>
-        A golden-dataset benchmark that shows where a Hindi, English and Hinglish calling agent breaks:
-        which part, which script step, and why. It produces an Excel QA report for engineers and PMs that opens with a diagnosis sheet.
-      </p>
-      <ul class="chips">
-        <li>Python</li><li>LangGraph</li><li>LiveKit</li><li>Gemini</li><li>TTS / STT</li><li>pytest</li>
-      </ul>
-      <h4>What I built</h4>
-      <ul class="pts">
-        <li>Three modes: text replay through the agent's real compiled graph, speech-to-speech runs with spoken golden lines in a live call room, and a lighter node-by-node scoring grid.</li>
-        <li>Hand-written golden datasets covering hundreds of turns, including prompt injection, one-word replies ("Ji", "Haan") and replies whose meaning flips.</li>
-      </ul>
-      <h4>Decisions that mattered</h4>
-      <ul class="pts">
-        <li><b>Stage mode:</b> each turn starts from the golden history, so one wrong decision doesn't spill into later turns.</li>
-        <li><b>Fault attribution:</b> each failure is blamed on the first part that broke, whether a model, the code or the config.</li>
-        <li><b>Code checks before the LLM judge:</b> anything checkable in code is checked there first. The judge is a different model family, gets canary items, and its errors count as unscored rather than failed.</li>
-      </ul>
-      <p style="margin-top:16px;color:var(--muted)">The first runs showed that most reply failures came from two config problems, not the model.</p>
-    </article>
+<div class="scroll"><table><thead><tr><th>At a glance</th><th></th></tr></thead><tbody>
+<tr><td>Users</td><td>Shoppers of a national health-food brand's online store.</td></tr>
+<tr><td>My role</td><td>One of two lead developers, and owner of the AI assistant from spec to launch. I built most of the app's screens from Figma.</td></tr>
+<tr><td>Platforms</td><td>Flutter app (Android, iOS), NestJS backend in front of Shopify, Python AI service.</td></tr>
+<tr><td>Stack</td><td>Flutter, Riverpod, NestJS, Postgres, Redis, FastAPI, LangGraph, Gemini, Milvus, Docker, GitHub Actions.</td></tr>
+</tbody></table></div>
 
-    <article class="project">
-      <div class="kind">AI evaluation · Full-stack</div>
-      <h3>End-to-end benchmarking for an AI interviewer</h3>
-      <p>
-        A server-side benchmark that runs scripted candidates through an AI interview platform's real APIs
-        and scores its evaluations against expert "golden" ones. It's for PMs and leadership checking how good the evaluator is.
-      </p>
-      <ul class="chips">
-        <li>FastAPI</li><li>Celery</li><li>Postgres</li><li>Redis</li><li>Alembic</li><li>Next.js</li><li>TypeScript</li><li>Redux</li>
-      </ul>
-      <h4>What I built</h4>
-      <ul class="pts">
-        <li>Ported a browser-based runner to a Celery job covering the whole candidate journey, from resume parsing through interview to evaluation and judging.</li>
-        <li>19 metrics in 6 dimensions, detailed and summary Excel reports, and a Benchmark page to pick a job, attach resumes or decks, set pass criteria and follow progress live.</li>
-      </ul>
-      <h4>Decisions that mattered</h4>
-      <ul class="pts">
-        <li>Only the public endpoints a real candidate would use are called, so the benchmark tests the real system.</li>
-        <li>Reports rewritten in plain language for non-technical readers, with golden-vs-agent evidence for every score.</li>
-      </ul>
-    </article>
+<p><b>What I owned</b></p>
+<ul>
+<li><b>The AI assistant, end to end:</b> scope, 17 tools (search, recommend, cart, orders, recipes), hybrid product search, an hourly catalogue sync, a recipe knowledge base, evals and cost reporting.</li>
+<li><b>App experience:</b> home, category, product, search, cart, onboarding, loyalty, referrals, reviews, wishlist, re-order, order tracking, and the chat and voice screens.</li>
+<li><b>Commerce features:</b> search ranking, recommendations from order history, loyalty, reviews and referrals, and the move to a single checkout.</li>
+<li><b>Early validation:</b> a clickable prototype to agree the flows with the client before engineering started.</li>
+</ul>
 
-    <article class="project">
-      <div class="kind">Wellness · Mobile</div>
-      <h3>Wellness and habits app</h3>
-      <p>
-        A Flutter app for rituals, mood journaling, food tracking, self-assessment, masterclasses and expert
-        consultations, with an in-app shop, subscriptions and coins. I led the frontend side: built the screens from Figma,
-        connected them to the backend, and coordinated with the backend developer, QA and the PM up to release.
-      </p>
-      <ul class="chips">
-        <li>Flutter</li><li>REST</li><li>Razorpay</li><li>Firebase</li><li>Apple Sign-In</li>
-      </ul>
-      <ul class="pts">
-        <li>Built a smoke-test report covering about 180 backend APIs, and wrote API requirement docs for the backend developer.</li>
-        <li>Added guest mode, full dark mode and animations, and worked through the QA bug list to release.</li>
-      </ul>
-    </article>
-  </div>
-</section>
+<div class="scroll"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody>
+<tr><td>Cap AI cost before launch</td><td>A small model by default, plain product lookups answered without the model, prompt caching, daily and monthly budgets that fall back to normal search, and a kill switch. The assistant can never run up a surprise bill.</td></tr>
+<tr><td>Guardrails over cleverness</td><td>Personal data is masked before it reaches the model, user and cart IDs never come from the model, cart removals ask for confirmation, and a check flags any claim of an action that didn't happen.</td></tr>
+<tr><td>One checkout, not two</td><td>The second checkout provider ignored discount codes, which broke coupons. I removed it rather than patching around it.</td></tr>
+<tr><td>Only show what can ship</td><td>Products appear only if the shopper's pincode warehouse has more than 10 in stock, so nobody orders something that can't arrive.</td></tr>
+<tr><td>Instant cart</td><td>Cart changes show immediately with a 400 ms debounce and roll back if refused, so the app feels fast on slow networks.</td></tr>
+</tbody></table></div>
 
-<section id="stack">
-  <div class="wrap">
-    <h2>Stack</h2>
-    <p class="sub">Tools I use in production.</p>
-    <div class="stack-grid">
-      <div><h3>Mobile</h3><p>Flutter, Dart, Riverpod, go_router, Firebase</p></div>
-      <div><h3>Backend</h3><p>Node, NestJS, Express, Prisma, FastAPI, Celery</p></div>
-      <div><h3>Data</h3><p>Postgres, pgvector, Redis, Milvus</p></div>
-      <div><h3>AI</h3><p>Gemini, LangGraph, RAG, evals, LLM judges, voice (STT/TTS)</p></div>
-      <div><h3>Web</h3><p>React, Next.js, TypeScript, Tailwind, TanStack Query</p></div>
-      <div><h3>Ops</h3><p>Docker, GitHub Actions, Nginx, Azure</p></div>
-    </div>
-  </div>
-</section>
+<!-- ============ MAHJONG ============ -->
+<h3 id="mahjong">Mahjong Circle</h3>
+<p class="eyebrow">Community platform · Mobile, web, admin · Jul–Dec 2026</p>
+<p>A members' community for mahjong players in India. Members sign up with their phone number, book events in their city, read a magazine, browse a product collection, follow a social feed, and learn Taiwanese mahjong with an AI tutor. It has three parts: a Flutter member app (Android, iOS, web), a Node backend, and a web admin panel the team runs everything from.</p>
 
-<footer id="contact">
-  <div class="wrap">
-    <span>© 2026 Aryan Sirohi</span>
-    <span>
-      <a href="https://github.com/sirohiaryan" target="_blank" rel="noopener">GitHub</a>
-      · <span class="todo">[TODO: LinkedIn / email]</span>
-    </span>
-  </div>
+<div class="stats">
+  <div class="stat"><b>4</b><span>Play Store releases in the first 4 weeks</span></div>
+  <div class="stat"><b>20</b><span>weeks from first commit to full redesign</span></div>
+  <div class="stat"><b>1,000+</b><span>backend tests passing</span></div>
+  <div class="stat"><b>100%</b><span>AI tutor retrieval hit@5</span></div>
+</div>
+
+<div class="scroll"><table><thead><tr><th>At a glance</th><th></th></tr></thead><tbody>
+<tr><td>Users</td><td>Members of a premium mahjong community, and the operations team that runs events, content and outreach.</td></tr>
+<tr><td>My role</td><td>Started the project and led it end to end: scope, specs, backend, admin and app, client communication, releases and handover. Most commits across all three codebases.</td></tr>
+<tr><td>Platforms</td><td>Flutter app (Android, iOS, web), Express + Prisma backend, React admin panel.</td></tr>
+<tr><td>Stack</td><td>Flutter, Riverpod, Node, Express, TypeScript, Prisma, Postgres + pgvector, React, Tailwind, Firebase, Novu, Gemini.</td></tr>
+</tbody></table></div>
+
+<p><b>How it shipped</b></p>
+<div class="scroll"><table><thead><tr><th>When</th><th>What shipped</th></tr></thead><tbody>
+<tr><td>July<br><span class="tag red">Launch</span></td><td>Phone OTP sign-in, guest browsing, events, magazine, voice search, account deletion, store setup. First Play Store release in week 2; four releases by mid-August.</td></tr>
+<tr><td>August<br><span class="tag">Admin</span></td><td>Admin panel from scratch, staff roles (Admin, Editor, Event Manager), waitlists, push notifications, deep links, banners that open any screen, and copy the team can edit without an app release.</td></tr>
+<tr><td>September<br><span class="tag">Growth</span></td><td>First-time guided tour, share links, first-come-first-serve seats, player-level questions, and QR check-in at the door with its own staff role.</td></tr>
+<tr><td>October<br><span class="tag">Learn</span></td><td>Learn Mahjong: a ten-step tutorial, a visual guide, practice tables, scoring pages, and an AI tutor that answers from the rulebook and knows which page the learner is on. Rooms tab and The Circle social feed.</td></tr>
+<tr><td>November<br><span class="tag">Redesign</span></td><td>Event-targeted email and push, broadcasts fixed at scale, the whole app rebuilt to a new Figma design system, and an animated splash.</td></tr>
+<tr><td>December<br><span class="tag">Handover</span></td><td>A full knowledge-transfer document for the incoming PM and engineer: week-by-week history, every screen and admin page, runbooks, open risks and decisions.</td></tr>
+</tbody></table></div>
+
+<div class="scroll"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody>
+<tr><td>Bookings confirmed by hand</td><td>The client wanted to choose who attends. Automatic confirmation was limited to a first-come-first-serve seat count set per event.</td></tr>
+<tr><td>Database changes only add</td><td>No one could inspect production data before a migration, so nothing is ever dropped or renamed. Unused statuses are hidden in the admin instead.</td></tr>
+<tr><td>AI tutor on open-source search</td><td>Local embeddings and reranking with pgvector in the existing database: no paid embedding service and no new infrastructure.</td></tr>
+<tr><td>Score tables joined by code</td><td>Guests at a venue who never booked still need to play, so joining uses an event code and a table code, not a booking.</td></tr>
+<tr><td>Copy editable from the admin</td><td>The team changes headings and prompts without waiting for a store release, and the app falls back to built-in text if a key is missing.</td></tr>
+</tbody></table></div>
+
+<div class="note">
+<p><b>When things broke.</b> In October, bulk RSVP emails were silently rejected because they were sent too fast; I set a pacing rule and checked each delivery. Later the admin's Accept button confirmed members without emailing them; I traced it, fixed it and re-sent the confirmations. In November, push broadcasts failed for everyone once the audience passed 500 devices; I changed them to send in batches.</p>
+</div>
+
+<h2 id="how">How I work</h2>
+<ul>
+<li><b>Every step is checked.</b> Designs against the build, APIs smoke-tested, AI benchmarked against golden datasets, costs capped, all before launch.</li>
+<li><b>A feature ships across every layer at once:</b> app, backend and admin together, never half done.</li>
+<li><b>Verify on the real thing,</b> against a running backend and a real phone, not just a passing type check.</li>
+<li><b>Write it down.</b> Specs before building, decisions with their reasons, and a handover anyone can pick up.</li>
+<li><b>Nothing ships just because it compiles.</b></li>
+</ul>
+
+<footer>
+  <span>© 2026 Aryan Sirohi</span>
+  <a href="https://github.com/sirohiaryan" target="_blank" rel="noopener">github.com/sirohiaryan</a>
 </footer>
 
+</main>
 <script>
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('themeBtn');
-    try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
-    btn.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      var next = cur === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-  })();
+(function(){
+  var r=document.documentElement;
+  try{var t=localStorage.getItem('theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    r.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
 </script>
 </body>
 </html>
