@@ -53,6 +53,11 @@ ul,ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:7px} li ul{margin-top:
 .stat{background:var(--panel);border-radius:10px;padding:12px 14px}
 .stat b{display:block;font-family:var(--d);font-weight:400;font-size:26px;color:var(--acc);line-height:1.15}
 .stat span{font-size:13px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 20px}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);background:var(--panel)}
+.shots figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;font-weight:600}
+@media (max-width:600px){.shots{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{scroll-snap-align:start}}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 @media (max-width:600px){
@@ -105,6 +110,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
 <h3 id="nutrikorner">Tata NutriKorner</h3>
 <p class="eyebrow">E-commerce · Mobile · AI shopping assistant · 2026</p>
 <p>A health-food shopping app on Android and iOS, built on a Shopify store, with an AI shopping assistant called Sprout that shoppers can chat or talk to. Shoppers browse by their pincode's warehouse, use coupons and loyalty coins, re-order, and pay through a hosted checkout.</p>
+
+<div class="shots">
+  <figure><img src="assets/nutrikorner/home.jpg" alt="Tata NutriKorner home screen with spotlight banner, categories and newly added products" loading="lazy"><figcaption>Home</figcaption></figure>
+  <figure><img src="assets/nutrikorner/snack-healthy.jpg" alt="Snack Healthy collection page with protein-rich and roasted snack cards" loading="lazy"><figcaption>Snack Healthy collection</figcaption></figure>
+  <figure><img src="assets/nutrikorner/sprout.jpg" alt="Sprout AI voice assistant with suggested questions in English and Hinglish" loading="lazy"><figcaption>Sprout, the AI assistant</figcaption></figure>
+</div>
 
 <div class="stats">
   <div class="stat"><b>0.98</b><span>search hit@5 on the eval set</span></div>
