@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tata NutriKorner · Aryan Sirohi</title>
+<meta name="description" content="Case study: Tata NutriKorner, the mobile shopping app and Sprout AI assistant for Tata's health-food store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#FAF8F2;--panel:#F2EFE6;--fg:#202329;--mute:#5f6068;--line:#D5D2CA;--acc:#B80720;--gold:#8E6421;
+  --d:"DM Serif Display",Georgia,serif;--b:Manrope,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202126;--fg:#ecebe6;--mute:#a7a8ad;--line:#37383e;--acc:#ff6b78;--gold:#d9ab5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202126;--fg:#ecebe6;--mute:#a7a8ad;--line:#37383e;--acc:#ff6b78;--gold:#d9ab5c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+main{max-width:900px;margin:auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,64px);margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:30px;margin:56px 0 12px;border-top:1px solid var(--line);padding-top:28px;scroll-margin-top:64px}
+h3{font-size:21px;margin:30px 0 8px;scroll-margin-top:64px}
+p{margin:0 0 12px;max-width:72ch} p.m{color:var(--mute)} a{color:var(--acc)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:24px 0 8px}
+.avatar{width:112px;height:112px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,var(--acc),var(--gold),var(--acc))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--d);font-size:40px;color:var(--fg)}
+.lead{font-family:var(--d);font-size:clamp(22px,3.4vw,28px);line-height:1.3;margin:22px 0 14px;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;border-radius:50px;padding:9px 20px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--fg)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 18px;overflow-x:auto;padding:12px 0;margin:28px 0 0;white-space:nowrap;font-size:14px;font-weight:600;align-items:center}
+nav a{text-decoration:none}
+nav button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:20px;color:var(--mute);font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
+
+.scroll{overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700;width:22%;min-width:120px}
+ul,ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:7px} li ul{margin-top:6px}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;margin:10px 0 16px}
+.note p:last-child{margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:20px;padding:0 8px;margin-right:6px;color:var(--mute)}
+.tag.red{color:var(--acc);border-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px}
+.stat{background:var(--panel);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--d);font-weight:400;font-size:26px;color:var(--acc);line-height:1.15}
+.stat span{font-size:13px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 20px}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);background:var(--panel)}
+.shots figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;font-weight:600}
+@media (max-width:600px){.shots{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{scroll-snap-align:start}}
+.back{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{display:block;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.card .pic{height:220px;overflow:hidden;background:var(--bg);display:flex;justify-content:center;gap:10px;padding:18px 18px 0}
+.card .pic img{width:42%;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;object-fit:cover;object-position:top}
+.card .pic.text{align-items:center;padding:18px;font-family:var(--d);font-size:30px;color:var(--acc);text-align:center;line-height:1.2}
+.card .body{padding:16px 18px 18px}
+.card h3{margin:4px 0 6px;font-size:24px}
+.card p{font-size:14px;color:var(--mute);margin:0 0 10px}
+.card .go{font-weight:700;font-size:14px;color:var(--acc)}
+.next{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.next a{text-decoration:none}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.idea{color:var(--acc);font-weight:700}
+.links{list-style:none;padding:0;margin:4px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.links li{margin:0}
+.links a,.links span{display:inline-block;border:1px solid var(--line);border-radius:50px;padding:5px 14px;font-weight:700;font-size:13px;text-decoration:none;color:var(--fg);background:var(--panel)}
+.links a{color:var(--acc);border-color:var(--acc);background:transparent}
+.lede{font-size:17px;max-width:68ch}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:600px){
+  .cover{grid-template-columns:1fr;gap:16px}
+  .avatar{width:84px;height:84px} .avatar div{font-size:30px}
+  td:first-child{width:auto;min-width:96px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Site"><a href="index.html">← Home</a><a href="index.html#work">My products</a><a href="mahjong-circle.html">Mahjong Circle →</a><button id="themeBtn" aria-label="Toggle light or dark">Light / Dark</button></nav>
+<div style="height:20px"></div>
+<p class="eyebrow">E-commerce · Mobile · AI shopping assistant · Sep–Nov 2026</p>
+<h1 style="margin-top:6px">Tata NutriKorner</h1>
+<ul class="links"><li><a href="https://tatanutrikorner.com" target="_blank" rel="noopener">tatanutrikorner.com ↗</a></li><li><span>Google Play &amp; App Store: launching December 2026</span></li></ul>
+<p class="lede">Tata NutriKorner is the mobile shopping app for Tata's health-food store, built for the <b>1M+ regular buyers</b> of its Shopify webstore. I built it for Android and iOS in about ten weeks, from 8 September to 19 November 2026, together with its backend and an AI shopping assistant.</p>
+<div class="shots">
+  <figure><img src="assets/nutrikorner/home.jpg" alt="Tata NutriKorner home screen with spotlight banner, categories and newly added products" loading="lazy"><figcaption>Home</figcaption></figure>
+  <figure><img src="assets/nutrikorner/snack-healthy.jpg" alt="Snack Healthy brand space with protein-rich and roasted snack cards" loading="lazy"><figcaption>Snack Healthy space</figcaption></figure>
+  <figure><img src="assets/nutrikorner/sprout.jpg" alt="Sprout AI voice assistant with suggested questions in English and Hinglish" loading="lazy"><figcaption>Sprout, the AI assistant</figcaption></figure>
+  <figure><img src="assets/nutrikorner/your-korner.jpg" alt="Your Korner loyalty page with Member, Bronze, Silver and Gold tiers and Nutrikoins" loading="lazy"><figcaption>Your Korner loyalty</figcaption></figure>
+</div>
+<h2>By the numbers</h2>
+<div class="stats">
+  <div class="stat"><b>1M+</b><span>regular webstore buyers: the app's audience</span></div>
+  <div class="stat"><b>~10 weeks</b><span>to build version 1</span></div>
+  <div class="stat"><b>Dec 2026</b><span>store launch</span></div>
+  <div class="stat"><b>3</b><span>products added beyond the brief</span></div>
+</div>
+<h2>Client needs</h2>
+<p>Tata wanted a mobile app that brings its webstore shoppers into a faster, more personal shopping experience. I delivered every need in the brief, then added three products of my own.</p>
+<div class="scroll"><table><thead><tr><th>Client need</th><th>What I built</th></tr></thead><tbody>
+<tr><td>A native shopping app for Android and iOS</td><td>One Flutter app for both platforms, rebuilt screen by screen from the Figma designs</td></tr>
+<tr><td>Use the existing Shopify store, with no second catalogue</td><td>A NestJS backend in front of Shopify that caches products, carts and content</td></tr>
+<tr><td>Easy sign-in</td><td>Google sign-in, phone OTP through Shopflo, and guest browsing</td></tr>
+<tr><td>Show only what can be delivered</td><td>Pincode detection that maps each shopper to a warehouse and hides products not in stock there</td></tr>
+<tr><td>Fast browsing and search</td><td>Home rails, categories, brands, search with filters and smart ranking</td></tr>
+<tr><td>A smooth cart and payment</td><td>Instant cart updates, pack picker, coupons, free-delivery progress, and Shopflo checkout with UPI</td></tr>
+<tr><td>Make repeat buying easy</td><td>Re-order tab with past orders, Re-Order All and recommendations</td></tr>
+<tr><td>Order tracking</td><td>Track Order from the order list</td></tr>
+<tr><td>Reviews</td><td>Judge.me reviews, with only buyers allowed to review</td></tr>
+<tr><td>Brand content</td><td>Magazine articles, Watch &amp; Shop videos, Meal Planner and NutriPanel</td></tr>
+<tr><td><span class="idea">My idea:</span> shop by chatting or speaking</td><td><b>Sprout</b>: an AI shopping assistant with chat and voice</td></tr>
+<tr><td><span class="idea">My idea:</span> one home for loyalty</td><td><b>Your Korner</b>: Nutrikoins tiers, balance, history and Refer &amp; Earn</td></tr>
+<tr><td><span class="idea">My idea:</span> a space for Tata's healthy snacks</td><td><b>Simply Better page</b>: the Snack Healthy brand space</td></tr>
+</tbody></table></div>
+<h2>Features in detail</h2>
+<p class="m">Each area sets out what the client needed and what I built for it.</p>
+<h3>Onboarding and location</h3>
+<p><b>Client need:</b> shoppers should get in quickly and see only products that can reach their address.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Animated splash</b> with the NutriKorner logo reveal.</li>
+<li><b>Sign-in choices:</b> Google sign-in through Firebase, phone OTP through Shopflo Shop Pass, or Continue as Guest. Each Google sign-in is linked to the shopper's existing Shopify account by verified email.</li>
+<li><b>Pincode step:</b> detects the location by GPS or takes a typed pincode, then maps it to the right warehouse.</li>
+<li><b>Stock-aware catalogue:</b> products with 10 or fewer units at that warehouse are hidden everywhere, so shoppers never order what can't be delivered.</li>
+</ul>
+<h3>Home, categories and search</h3>
+<p><b>Client need:</b> a fast, attractive storefront where shoppers find products in a few taps.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Home:</b> category tabs, product rails, website banners, Brand Corner, Watch &amp; Shop videos, Explore More and a "Now delivering in" banner.</li>
+<li><b>Categories:</b> sub-category pills, sorting and product grids.</li>
+<li><b>Search:</b> recent searches, suggestions as you type, filters and sort, and endless scrolling. Results are ranked by where the words match: product name first, then title, brand, category and tag.</li>
+<li><b>Speed:</b> skeleton loading, cached images, quick transitions and swipe-back.</li>
+</ul>
+<h3>Product page and cart</h3>
+<p><b>Client need:</b> clear product details and a cart that feels instant.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Product page:</b> photos, pack sizes, price, Nutrikoins earned, Judge.me reviews, "You May Also Like", share and save.</li>
+<li><b>Cart:</b> quantity changes show instantly and sync in the background, with a pack picker and a cap of 5 per item.</li>
+<li><b>Bill and offers:</b> free delivery from ₹799 with confetti when the shopper crosses it; coupon tickets, a coupon pop-up and an all-coupons page; spend milestones; and a Nutrikoins card.</li>
+</ul>
+<h3>Checkout, orders and tracking</h3>
+<p><b>Client need:</b> a trusted payment flow and easy repeat orders.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Shopflo checkout</b> inside the app, with UPI payments handed to the shopper's UPI app. A signed-in phone session skips Shopflo's own login. An earlier Breeze checkout was replaced on 4 November because it did not apply Shopify discount codes.</li>
+<li><b>Re-order tab:</b> the current order with tracking, all past orders, pick-and-choose re-ordering, Re-Order All, and recommendations from past orders.</li>
+<li><b>Track Order:</b> opens the courier's tracking page for each order.</li>
+<li><b>Saved addresses:</b> add, edit, label, delete and set a default address.</li>
+</ul>
+<h3>Reviews, wishlist and account</h3>
+<p><b>Client need:</b> let shoppers review, save and manage their account.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Reviews:</b> products from delivered orders, a write-review sheet, and My Reviews. Only buyers can review.</li>
+<li><b>Wishlist:</b> save products with a heart; the list is stored on the server and merged on sign-in.</li>
+<li><b>My Account:</b> profile, store policies, Help &amp; FAQs and sign-out.</li>
+<li><b>Offline screen:</b> appears after repeated network failures and recovers on its own.</li>
+</ul>
+<h3>Content and wellness</h3>
+<p><b>Client need:</b> Tata's brand content and wellness services inside the app.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Magazine:</b> blog articles with "Shop this story" product links.</li>
+<li><b>Watch &amp; Shop:</b> shoppable product videos with a full-screen player.</li>
+<li><b>Meal Planner:</b> a personalised diet-planner session inside the app.</li>
+<li><b>NutriPanel:</b> the NutriPanel programme page inside the app.</li>
+</ul>
+<h2>Beyond the brief: my own ideas</h2>
+<p>Three products were not in the client's brief. I proposed and built them to make the app more personal than the website, and to give Tata's own brands a stage.</p>
+<h3>Sprout: AI shopping assistant</h3>
+<p><b>The gap I saw:</b> shoppers know what they want to cook or eat, not which product to search for. A chat or voice assistant could shop for them.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Chat and voice:</b> shoppers type or tap the mic and speak; speech is turned into text with Sarvam, and replies stream in with product cards.</li>
+<li><b>17 shopping tools:</b> Sprout searches products, adds and removes cart items, checks orders, manages the wishlist, suggests recipes and hands off to checkout. Changes that remove things ask for confirmation first.</li>
+<li><b>RAG product search:</b> every product is indexed in a Milvus vector database, combining meaning-based and keyword search, with details read from both text and product images. On my test set, the right product was in the top five results 98% of the time.</li>
+<li><b>Recipe knowledge base:</b> 134 recipes, so Sprout can answer "what can I make with oats?" and add the ingredients.</li>
+<li><b>Stock-aware:</b> Sprout only suggests products the shopper's warehouse can deliver.</li>
+<li><b>Works for guests too</b>, with orders and wishlist asking for sign-in.</li>
+<li><b>Built to run cheaply and safely:</b> a lighter Gemini model by default, a fast path that answers product-name searches with no AI call, prompt caching, and daily and monthly budget caps. Personal details are masked before the AI sees them, answers are checked against real data, and there are rate limits and a kill switch.</li>
+<li><b>Always fresh:</b> products sync from Shopify every hour during the day, and only changed products are re-read.</li>
+</ul>
+<h3>Your Korner: loyalty in one place</h3>
+<p><b>The gap I saw:</b> Nutrikoins rewards lived only on the website and were hard to follow.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li>A dedicated <b>Your Korner</b> tab with the shopper's tier, Nutrikoins balance and ways to earn, from Tata's Nector loyalty programme.</li>
+<li><b>Coin history</b> of every coin earned and spent.</li>
+<li><b>Tiered rewards</b> shown clearly by level.</li>
+<li><b>Refer &amp; Earn:</b> a referral link to share, with a count of friends referred.</li>
+<li><b>Coins everywhere:</b> the product page shows coins earned, and the cart shows a Nutrikoins card.</li>
+<li>The Sprout button sits alongside, so shoppers can ask for help from their Korner.</li>
+</ul>
+<h3>Simply Better page: Snack Healthy brand space</h3>
+<p><b>The gap I saw:</b> Tata's healthy-snack range was lost inside a general store.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li>A dedicated <b>Snack Healthy</b> space with its own look, animated badge and product rails: Palm Oil Free Snacks, Protein Rich Snacks, and Roasted, Not Fried.</li>
+<li>New-launch products, a magazine for snack stories, and a Snack Healthy banner on Home.</li>
+<li>Saving snacks to the wishlist straight from the page.</li>
+</ul>
+<h2>Technology</h2>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
+<tr><td>Mobile app</td><td>Flutter, one codebase for Android and iOS</td></tr>
+<tr><td>Backend</td><td>NestJS and TypeScript, in front of Shopify</td></tr>
+<tr><td>Database and cache</td><td>PostgreSQL and Redis</td></tr>
+<tr><td>Store and orders</td><td>Shopify Admin and Storefront APIs</td></tr>
+<tr><td>Checkout</td><td>Shopflo hosted checkout with UPI</td></tr>
+<tr><td>Sign-in</td><td>Firebase Auth (Google) and Shopflo Shop Pass (phone OTP)</td></tr>
+<tr><td>Loyalty and reviews</td><td>Nector and Judge.me</td></tr>
+<tr><td>AI assistant</td><td>Python FastAPI service, Gemini, Milvus vector search, Sarvam speech-to-text</td></tr>
+<tr><td>Hosting and releases</td><td>Docker on an Azure VM with automatic deploys; Android and iOS build pipelines, with iOS builds going to TestFlight</td></tr>
+</tbody></table></div>
+<h2>Timeline</h2>
+<p class="m">8 September to 19 November 2026, newest first.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Milestone</th><th>What changed</th></tr></thead><tbody>
+<tr><td>13–19 Nov</td><td>Phone sign-in</td><td>Shopflo Shop Pass phone login; clearer AI error messages; build 15</td></tr>
+<tr><td>2–5 Nov</td><td>Final cut</td><td>Saved addresses, NutriPanel, Meal Planner, order tracking, magazine pages, coupons and milestones; Shopflo became the only checkout; builds 10 to 14</td></tr>
+<tr><td>21–30 Oct</td><td>Loyalty and engagement</td><td>Judge.me reviews, Your Korner on live Nector data, coin history, Refer &amp; Earn, buyers-only reviews, Watch &amp; Shop, offline screen, build pipelines; build 9</td></tr>
+<tr><td>15–20 Oct</td><td>iOS, onboarding and Sprout</td><td>iOS app, onboarding, Your Korner; Sprout AI assistant with product index and recipe knowledge base; Firebase sign-in</td></tr>
+<tr><td>7–13 Oct</td><td>Checkout and location</td><td>First checkout, pincode and warehouse filtering, pack picker, instant cart, order insights; cart, product and Re-order redesign</td></tr>
+<tr><td>30 Sep–7 Oct</td><td>Figma rebuild</td><td>Home, category, product page and Snack Healthy rebuilt from Figma; navigation, search with filters, Re-order feed</td></tr>
+<tr><td>28–29 Sep</td><td>Foundation</td><td>Backend, deployment pipeline and the full Flutter app</td></tr>
+<tr><td>8–16 Sep</td><td>Kick-off</td><td>Interactive prototype to agree the design</td></tr>
+</tbody></table></div>
+<div class="next"><a href="index.html">← Back to home</a><a href="mahjong-circle.html">Next: Mahjong Circle →</a></div>
+<footer>
+  <span>© 2026 Aryan Sirohi</span>
+  <a href="https://github.com/sirohiaryan" target="_blank" rel="noopener">github.com/sirohiaryan</a>
+</footer>
+</main>
+<script>
+(function(){
+  var r=document.documentElement;
+  try{var t=localStorage.getItem('theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    r.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

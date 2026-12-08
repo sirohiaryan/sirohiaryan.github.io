@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahjong Circle · Aryan Sirohi</title>
+<meta name="description" content="Case study: Mahjong Circle, a members-only mahjong club app for HNIs on iOS and Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#FAF8F2;--panel:#F2EFE6;--fg:#202329;--mute:#5f6068;--line:#D5D2CA;--acc:#B80720;--gold:#8E6421;
+  --d:"DM Serif Display",Georgia,serif;--b:Manrope,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202126;--fg:#ecebe6;--mute:#a7a8ad;--line:#37383e;--acc:#ff6b78;--gold:#d9ab5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202126;--fg:#ecebe6;--mute:#a7a8ad;--line:#37383e;--acc:#ff6b78;--gold:#d9ab5c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+main{max-width:900px;margin:auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,64px);margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:30px;margin:56px 0 12px;border-top:1px solid var(--line);padding-top:28px;scroll-margin-top:64px}
+h3{font-size:21px;margin:30px 0 8px;scroll-margin-top:64px}
+p{margin:0 0 12px;max-width:72ch} p.m{color:var(--mute)} a{color:var(--acc)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:24px 0 8px}
+.avatar{width:112px;height:112px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,var(--acc),var(--gold),var(--acc))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--d);font-size:40px;color:var(--fg)}
+.lead{font-family:var(--d);font-size:clamp(22px,3.4vw,28px);line-height:1.3;margin:22px 0 14px;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;border-radius:50px;padding:9px 20px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--fg)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 18px;overflow-x:auto;padding:12px 0;margin:28px 0 0;white-space:nowrap;font-size:14px;font-weight:600;align-items:center}
+nav a{text-decoration:none}
+nav button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:20px;color:var(--mute);font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
+
+.scroll{overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700;width:22%;min-width:120px}
+ul,ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:7px} li ul{margin-top:6px}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;margin:10px 0 16px}
+.note p:last-child{margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:20px;padding:0 8px;margin-right:6px;color:var(--mute)}
+.tag.red{color:var(--acc);border-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px}
+.stat{background:var(--panel);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--d);font-weight:400;font-size:26px;color:var(--acc);line-height:1.15}
+.stat span{font-size:13px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 20px}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);background:var(--panel)}
+.shots figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;font-weight:600}
+@media (max-width:600px){.shots{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{scroll-snap-align:start}}
+.back{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{display:block;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.card .pic{height:220px;overflow:hidden;background:var(--bg);display:flex;justify-content:center;gap:10px;padding:18px 18px 0}
+.card .pic img{width:42%;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;object-fit:cover;object-position:top}
+.card .pic.text{align-items:center;padding:18px;font-family:var(--d);font-size:30px;color:var(--acc);text-align:center;line-height:1.2}
+.card .body{padding:16px 18px 18px}
+.card h3{margin:4px 0 6px;font-size:24px}
+.card p{font-size:14px;color:var(--mute);margin:0 0 10px}
+.card .go{font-weight:700;font-size:14px;color:var(--acc)}
+.next{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.next a{text-decoration:none}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.idea{color:var(--acc);font-weight:700}
+.links{list-style:none;padding:0;margin:4px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.links li{margin:0}
+.links a,.links span{display:inline-block;border:1px solid var(--line);border-radius:50px;padding:5px 14px;font-weight:700;font-size:13px;text-decoration:none;color:var(--fg);background:var(--panel)}
+.links a{color:var(--acc);border-color:var(--acc);background:transparent}
+.lede{font-size:17px;max-width:68ch}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:600px){
+  .cover{grid-template-columns:1fr;gap:16px}
+  .avatar{width:84px;height:84px} .avatar div{font-size:30px}
+  td:first-child{width:auto;min-width:96px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Site"><a href="index.html">← Home</a><a href="index.html#work">My products</a><a href="nutrikorner.html">Tata NutriKorner →</a><button id="themeBtn" aria-label="Toggle light or dark">Light / Dark</button></nav>
+<div style="height:20px"></div>
+<p class="eyebrow">Members' club · iOS, Android, admin · Jul–Dec 2026</p>
+<h1 style="margin-top:6px">Mahjong Circle</h1>
+<ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.mahjongcircle.app" target="_blank" rel="noopener">Google Play ↗</a></li><li><a href="https://apps.apple.com/in/app/mahjong-circle/id6790778933" target="_blank" rel="noopener">App Store ↗</a></li></ul>
+<p class="lede">Mahjong Circle is a members-only mahjong club app for HNIs, live on iOS and Android. It has <b>1,000+ HNI members</b> and has run <b>10+ events</b>, built in under five months, from 13 July to 5 December 2026.</p>
+<h2>By the numbers</h2>
+<div class="stats">
+  <div class="stat"><b>1,141</b><span>HNI members on iOS and Android</span></div>
+  <div class="stat"><b>10+</b><span>events run end to end through the app</span></div>
+  <div class="stat"><b>&lt; 5 months</b><span>from project start to full redesign</span></div>
+  <div class="stat"><b>21</b><span>admin console sections</span></div>
+</div>
+<h2>Client needs</h2>
+<p>The client asked for a premium members' app to run its mahjong club with a banking partner. I delivered every need in the brief, then added three products of my own: The Circle feed, the mahjong game and the AI mahjong mentor.</p>
+<div class="scroll"><table><thead><tr><th>Client need</th><th>What I built</th></tr></thead><tbody>
+<tr><td>A private, premium app for HNI members on iOS and Android</td><td>One Flutter app on both stores, with an editorial design and a full Figma redesign</td></tr>
+<tr><td>Easy, secure sign-in without passwords</td><td>Phone OTP with auto-fill, guest browsing, a short registration wizard</td></tr>
+<tr><td>Members can find and book mahjong events</td><td>City-based event listings, partner-hosted events, booking with seat limits and a waitlist</td></tr>
+<tr><td>Fair handling of scarce seats</td><td>Exclusive seats, first-come auto-accept, waitlist limits and abuse blocks</td></tr>
+<tr><td>Smooth event-day entry</td><td>QR check-in from the admin console</td></tr>
+<tr><td>Editorial content for members</td><td>Magazine with articles, galleries, inline images and video</td></tr>
+<tr><td>Showcase the partner's membership benefits</td><td>A dedicated partner tab with banners and an Apply link</td></tr>
+<tr><td>Sell a designer collection</td><td>Product pages with galleries and spec sheets, and a concierge request flow</td></tr>
+<tr><td>Quick search without typing</td><td>Voice search in English and Hinglish</td></tr>
+<tr><td>Keep members informed</td><td>Six automatic push types, campaigns, booking emails and bulk email</td></tr>
+<tr><td>Run everything without developers</td><td>A full admin console for events, bookings, content, notifications, users and staff roles</td></tr>
+<tr><td><span class="idea">My idea:</span> a community between events</td><td><b>The Circle</b>: members' feed, friends, invites and event stories</td></tr>
+<tr><td><span class="idea">My idea:</span> help new players learn and play</td><td><b>The mahjong game</b>: Learn tutorial, interactive practice tables and a score recorder</td></tr>
+<tr><td><span class="idea">My idea:</span> answer rules questions any time</td><td><b>RAG mahjong mentor</b>: an AI tutor grounded in the club's rulebook</td></tr>
+</tbody></table></div>
+<h2>Features in detail</h2>
+<p class="m">Each area sets out what the client needed and what I built for it.</p>
+<h3>Members: sign-in, registration and profile</h3>
+<p><b>Client need:</b> HNI members expect a fast, private way in, with no passwords and no friction.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Phone OTP sign-in</b> through an Indian SMS provider, with automatic OTP capture on Android and resend.</li>
+<li><b>Guest mode:</b> anyone can browse Home, events and the magazine; booking and profile ask the guest to sign in.</li>
+<li><b>Registration wizard:</b> name, city (full Indian city list with search), mahjong style and skill level, each step skippable.</li>
+<li><b>First-time tour</b> of the app, with success pop-ups for key actions.</li>
+<li><b>Profile:</b> edit details, take or pick a photo and crop it, see upcoming bookings and concierge requests, manage notification preferences.</li>
+<li><b>Account deletion</b> from inside the app, as both app stores require.</li>
+<li><b>Forced update:</b> the admin sets a minimum version per platform, and older builds must update.</li>
+<li><b>Store readiness:</b> app review login, release signing, launcher icons, splash video and store listings for both platforms.</li>
+</ul>
+<h3>Events, bookings, waitlist and check-in</h3>
+<p><b>Client need:</b> members must find games in their city and book scarce seats fairly, and the team must run event day smoothly.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Event listings</b> filtered by city, with tabs for all events, partner-hosted events and the member's own bookings. If a city has no events, all events are shown instead.</li>
+<li><b>Event detail</b> with cover images and galleries, full venue address, hosts, style and skill tags, seats left and a share link that opens the event in the app.</li>
+<li><b>Booking:</b> first come, first served. Seats are exclusive, so the same seat is never sold twice.</li>
+<li><b>Waitlist</b> when an event is full. The team confirms or rejects waitlisted members, and each decision sends an email and a push notification.</li>
+<li><b>Abuse prevention:</b> a limit on waitlist attempts, and a block after cancelling a confirmed seat.</li>
+<li><b>Player-level question</b> at booking, switched on or off per event, so hosts can seat players by skill.</li>
+<li><b>Email check</b> before a waitlist or concierge request, so every member can be reached.</li>
+<li><b>Cancellation:</b> members confirm before cancelling. If the team cancels an event, every booking is cancelled and members are told.</li>
+<li><b>Live and ended events:</b> events show as live once they start, close for booking at the end, and stay visible marked Ended. All times are in IST.</li>
+<li><b>QR check-in:</b> staff scan the member's QR code at the door, and the booking is marked checked in.</li>
+</ul>
+<h3>Home, magazine, partner tab and collection</h3>
+<p><b>Client need:</b> a premium editorial experience that showcases the club, its partner and a designer collection.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Home:</b> a personal welcome, a banner carousel with images and video, upcoming events and the latest magazine stories. Banners can link to any screen in the app or to a website.</li>
+<li><b>Magazine:</b> articles in repeatable sections, each with its own gallery, inline images, video and formatting. Members like, bookmark and share articles. An "Our Circle" filter shows club stories separately.</li>
+<li><b>Partner tab:</b> a flagship tab with partner banners, membership benefits and an Apply link.</li>
+<li><b>Collection:</b> designer products with swipeable galleries and a spec sheet. Members register interest with the concierge, one request per product, and can cancel it from the app.</li>
+<li><b>Dynamic text:</b> headings and copy on Home, Events, Collection, Profile and Rooms are editable from the admin console, with no app release needed.</li>
+<li><b>Fast images:</b> signed, cacheable image links and background loading keep pages quick.</li>
+</ul>
+<h3>Voice search, push notifications and email</h3>
+<p><b>Client need:</b> members should find things without typing, and hear about new events and booking updates straight away.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Voice search:</b> tap the mic and speak in English or Hinglish. The app transcribes the speech, works out whether the member wants events, articles or products, and shows results in a chat-style view, with suggested prompts and a knowledge base for common questions.</li>
+<li><b>Automatic push notifications</b> for new events, articles and products, booking confirmations, waitlist decisions and recurring campaigns, each with an editable template in the admin console.</li>
+<li><b>Manual pushes</b> from the admin console, with an image and a link straight to an event, article or product.</li>
+<li><b>Event messaging:</b> the team can push to or email only an event's confirmed or waitlisted members.</li>
+<li><b>Email:</b> booking, waitlist and concierge emails, plus bulk email sent at a steady pace so mail providers don't block it.</li>
+<li><b>Member control:</b> members choose which kinds of notification they receive.</li>
+</ul>
+<h3>Admin console</h3>
+<p><b>Client need:</b> the club team must run events, content and communications themselves, without developers.</p>
+<p><b>What I built:</b> a web console with 21 sections.</p>
+<div class="scroll"><table><thead><tr><th>Section</th><th>What the team can do</th></tr></thead><tbody>
+<tr><td>Events</td><td>Create and edit events with cities, hosts, skill levels, styles, seat limits, galleries and end times; create new cities, hosts and levels inline</td></tr>
+<tr><td>Bookings</td><td>Accept, reject and confirm bookings and waitlists; see check-in status; export to CSV</td></tr>
+<tr><td>Check-in</td><td>Scan members' QR codes at the door</td></tr>
+<tr><td>Users</td><td>Search members, see each member's bookings and concierge requests, export to CSV</td></tr>
+<tr><td>Staff roles</td><td>Editor and Event Manager roles that see only their own sections</td></tr>
+<tr><td>Articles</td><td>Sections, galleries, inline images, video, categories created on the fly</td></tr>
+<tr><td>Banners</td><td>Image or video banners, multi-slide, linking to any screen or website</td></tr>
+<tr><td>Products and concierge</td><td>Products with galleries and spec sheets; concierge requests</td></tr>
+<tr><td>Partner tab</td><td>Partner tab content and banners</td></tr>
+<tr><td>Dynamic text and sign-in screen</td><td>App copy and the sign-in screen, changed without a release</td></tr>
+<tr><td>Notifications</td><td>Automatic templates, manual pushes and campaigns</td></tr>
+<tr><td>Email</td><td>Bulk email and messages to an event's members</td></tr>
+<tr><td>Voice knowledge</td><td>Answers used by voice search</td></tr>
+<tr><td>Force update</td><td>Minimum app version per platform</td></tr>
+</tbody></table></div>
+<h2>Beyond the brief: my own ideas</h2>
+<p>Three major products were not in the client's brief. I proposed and built them to keep members engaged between events, and to turn curious newcomers into confident players.</p>
+<h3>The Circle: members' feed</h3>
+<p><b>The gap I saw:</b> members only met at events, with nothing to keep the club alive in between.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li>A members-only <b>feed</b> where members post, like and comment, with tags to sort posts.</li>
+<li><b>Event stories:</b> short photo stories from club events, viewed full screen like a social app.</li>
+<li><b>Friends:</b> find members, send and accept friend requests, and see your friends list.</li>
+<li><b>Invites:</b> invite friends to upcoming events from inside the app.</li>
+<li>Admin moderation of posts and stories from the console.</li>
+</ul>
+<h3>The mahjong game: learn, practise and play</h3>
+<p><b>The gap I saw:</b> many HNI members are new to mahjong, find the rules intimidating, and had no way to learn before their first event.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li><b>Learn Mahjong:</b> a step-by-step tutorial in two modules, plus a visual tile guide and a Scoring module of four swipeable pages, all following Taiwanese rules.</li>
+<li><b>Interactive practice tables:</b> a playable table on the phone. The member sits South with three computer players, picks up tiles, throws them away and claims tiles, across 20 guided steps.</li>
+<li><b>Score recorder:</b> a digital scorecard for real games at events. Players join a table with an event code and a table code, record hands, and a Taiwanese scoring engine works out points round by round, with an event leaderboard at the end. <i>Built and tested; not yet released.</i></li>
+</ul>
+<h3>RAG mahjong mentor: an AI tutor</h3>
+<p><b>The gap I saw:</b> players have rules questions at any moment, and generic AI chatbots give wrong answers about Taiwanese mahjong.</p>
+<p><b>What I built:</b></p>
+<ul>
+<li>A <b>floating robot assistant</b> across Learn, which members can drag anywhere and talk to by text or voice.</li>
+<li><b>Retrieval-augmented generation (RAG):</b> every answer is drawn from the club's own rulebook and Complete Rules Guide, not the AI's general knowledge, and cites the sections it used.</li>
+<li><b>Page-aware answers:</b> the mentor knows which Learn page the member is on, so "what does this mean?" gets the right answer.</li>
+<li><b>Smart search over the rulebook:</b> questions are broken into parts, matched by meaning and keyword, and reranked before the AI answers. On my test set of 58 rulebook questions, the right section was in the top five results every time.</li>
+<li><b>Built to run cheaply:</b> search and ranking run on the app's own server with open-source models; only the final answer uses Gemini.</li>
+<li>The Home mic asks whether the member has a general or a mahjong question, and sends mahjong questions to the mentor.</li>
+</ul>
+<h2>Members and events</h2>
+<p>The club has grown to <b>1,000+ HNI members</b> across iOS and Android, and has run <b>10+ events</b> end to end through the app. For each event, the team used the admin console to manage the guest list, confirm or reject waitlisted members, and message confirmed and waitlisted members.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Count</th><th>How it works in the app</th></tr></thead><tbody>
+<tr><td>HNI members</td><td>1,000+</td><td>Joined through phone OTP sign-in on Google Play and the App Store; each has a profile with city, style and skill level</td></tr>
+<tr><td>Events conducted</td><td>10+</td><td>Published from the admin console, booked with seat limits and a waitlist, confirmed by email and push, and from October 2026 checked in by QR at the door</td></tr>
+</tbody></table></div>
+<h2>Technology</h2>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
+<tr><td>Member app</td><td>Flutter, one codebase for iOS and Android</td></tr>
+<tr><td>Admin console</td><td>React web app</td></tr>
+<tr><td>Backend</td><td>Node.js, Express, TypeScript and Prisma, 20 modules</td></tr>
+<tr><td>Database</td><td>PostgreSQL with 65 tables, plus pgvector for the mentor's search</td></tr>
+<tr><td>Media</td><td>Azure Blob storage with signed, cacheable links</td></tr>
+<tr><td>Email</td><td>Novu, with paced bulk sending</td></tr>
+<tr><td>Push notifications</td><td>Firebase Cloud Messaging, with images and deep links</td></tr>
+<tr><td>SMS</td><td>Indian SMS provider for OTP</td></tr>
+<tr><td>AI</td><td>Gemini for the mentor and search intent; Sarvam for speech-to-text; open-source models for rulebook search</td></tr>
+<tr><td>Releases</td><td>Separate Android and iOS build pipelines</td></tr>
+</tbody></table></div>
+<h2>Timeline</h2>
+<p class="m">13 July to December 2026, newest first.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Milestone</th><th>What changed</th></tr></thead><tbody>
+<tr><td>29 Nov</td><td>Figma redesign</td><td>Every screen restyled to the new design: tokens, header, nav bar, Learn revamp, splash animation</td></tr>
+<tr><td>11 Nov</td><td>Event messaging</td><td>Admins email or push an event's confirmed or waitlisted members; push sent in batches of 500</td></tr>
+<tr><td>23 Oct</td><td>CI builds</td><td>Separate Android and iOS build pipelines</td></tr>
+<tr><td>19 Oct</td><td>Booking mail fix</td><td>Accepting a booking from the list now sends the confirmation email</td></tr>
+<tr><td>7–9 Oct</td><td>Mentor, score recorder, usage tracking</td><td>Rulebook-based mahjong mentor; Taiwanese scoring engine, tables, rounds and codes (not yet released); Firebase usage tracking</td></tr>
+<tr><td>4–6 Oct</td><td>Rooms, Learn and The Circle</td><td>Learn tutorial, practice tables, floating assistant; members' feed, friends and stories; CSV export</td></tr>
+<tr><td>1 Oct</td><td>Check-in</td><td>QR event check-in and instant registration</td></tr>
+<tr><td>7–15 Sep</td><td>Voice and sharing</td><td>Chat-style voice search, first-time tour, player-level question, auto-accept, share links</td></tr>
+<tr><td>24–31 Aug</td><td>Content and roles</td><td>Article galleries and inline images, exclusive seats, cancellation cascade, staff roles, forced update</td></tr>
+<tr><td>12–20 Aug</td><td>Notifications and deep links</td><td>Six automatic push types, banner deep links, push images on iOS</td></tr>
+<tr><td>5–10 Aug</td><td>Admin panel</td><td>Admin console, partner tab, waitlist overhaul, OTP auto-fill, Play Store 1.0.6 and 1.0.7</td></tr>
+<tr><td>31 Jul</td><td>Media and email</td><td>Azure Blob storage and Novu booking emails</td></tr>
+<tr><td>24 Jul</td><td>First Play Store release</td><td>Version 1.0.4 published</td></tr>
+<tr><td>14–17 Jul</td><td>Store readiness</td><td>Voice search, account deletion, concierge requests, iOS and Android release setup</td></tr>
+<tr><td>13 Jul</td><td>Project start</td><td>Monorepo with backend and Flutter app; guest browsing; magazine</td></tr>
+</tbody></table></div>
+<div class="next"><a href="index.html">← Back to home</a><a href="nutrikorner.html">Next: Tata NutriKorner →</a></div>
+<footer>
+  <span>© 2026 Aryan Sirohi</span>
+  <a href="https://github.com/sirohiaryan" target="_blank" rel="noopener">github.com/sirohiaryan</a>
+</footer>
+</main>
+<script>
+(function(){
+  var r=document.documentElement;
+  try{var t=localStorage.getItem('theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    r.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

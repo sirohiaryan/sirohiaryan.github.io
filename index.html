@@ -58,6 +58,20 @@ ul,ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:7px} li ul{margin-top:
 .shots img{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);background:var(--panel)}
 .shots figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;font-weight:600}
 @media (max-width:600px){.shots{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{scroll-snap-align:start}}
+.back{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{display:block;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.card .pic{height:220px;overflow:hidden;background:var(--bg);display:flex;justify-content:center;gap:10px;padding:18px 18px 0}
+.card .pic img{width:42%;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;object-fit:cover;object-position:top}
+.card .pic.text{align-items:center;padding:18px;font-family:var(--d);font-size:30px;color:var(--acc);text-align:center;line-height:1.2}
+.card .body{padding:16px 18px 18px}
+.card h3{margin:4px 0 6px;font-size:24px}
+.card p{font-size:14px;color:var(--mute);margin:0 0 10px}
+.card .go{font-weight:700;font-size:14px;color:var(--acc)}
+.next{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.next a{text-decoration:none}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 @media (max-width:600px){
@@ -90,7 +104,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
 </div>
 
 <nav aria-label="Contents">
-  <a href="#skills">Skills</a><a href="#work">Work</a><a href="#nutrikorner">Tata NutriKorner</a><a href="#mahjong">Mahjong Circle</a><a href="#how">How I work</a>
+  <a href="#skills">Skills</a><a href="#work">My products</a><a href="nutrikorner.html">Tata NutriKorner</a><a href="mahjong-circle.html">Mahjong Circle</a>
   <button id="themeBtn" aria-label="Toggle light or dark">Light / Dark</button>
 </nav>
 
@@ -103,99 +117,28 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
 <tr><td>Manage</td><td>Client communication and expectation setting, scoping and prioritisation, sprint planning, specs for the team, QA triage, stakeholder status reports, and release ownership.</td></tr>
 </tbody></table></div>
 
-<h2 id="work">Work</h2>
-<p class="m">Two products I've taken end to end at esMagico.</p>
-
-<!-- ============ NUTRIKORNER ============ -->
-<h3 id="nutrikorner">Tata NutriKorner</h3>
-<p class="eyebrow">E-commerce · Mobile · AI shopping assistant · 2026</p>
-<p>A health-food shopping app on Android and iOS, built on a Shopify store, with an AI shopping assistant called Sprout that shoppers can chat or talk to. Shoppers browse by their pincode's warehouse, use coupons and loyalty coins, re-order, and pay through a hosted checkout.</p>
-
-<div class="shots">
-  <figure><img src="assets/nutrikorner/home.jpg" alt="Tata NutriKorner home screen with spotlight banner, categories and newly added products" loading="lazy"><figcaption>Home</figcaption></figure>
-  <figure><img src="assets/nutrikorner/snack-healthy.jpg" alt="Snack Healthy collection page with protein-rich and roasted snack cards" loading="lazy"><figcaption>Snack Healthy collection</figcaption></figure>
-  <figure><img src="assets/nutrikorner/sprout.jpg" alt="Sprout AI voice assistant with suggested questions in English and Hinglish" loading="lazy"><figcaption>Sprout, the AI assistant</figcaption></figure>
+<h2 id="work">My products</h2>
+<p class="m">Two products I've taken end to end at esMagico. Open one for the full case study.</p>
+<div class="cards">
+  <a class="card" href="nutrikorner.html">
+    <div class="pic"><img src="assets/nutrikorner/home.jpg" alt="" loading="lazy"><img src="assets/nutrikorner/sprout.jpg" alt="" loading="lazy"></div>
+    <div class="body">
+      <p class="eyebrow">E-commerce · Mobile · AI assistant</p>
+      <h3>Tata NutriKorner</h3>
+      <p>The mobile shopping app for Tata's health-food store, built for 1M+ webstore buyers in about 10 weeks, with Sprout, an AI assistant shoppers can chat or talk to.</p>
+      <span class="go">Read the case study →</span>
+    </div>
+  </a>
+  <a class="card" href="mahjong-circle.html">
+    <div class="pic text">Mahjong<br>Circle</div>
+    <div class="body">
+      <p class="eyebrow">Members' club · iOS, Android, admin</p>
+      <h3>Mahjong Circle</h3>
+      <p>A members-only mahjong club app for HNIs, live on iOS and Android, with 1,141 members, 10+ events and an AI mahjong mentor.</p>
+      <span class="go">Read the case study →</span>
+    </div>
+  </a>
 </div>
-
-<div class="stats">
-  <div class="stat"><b>0.98</b><span>search hit@5 on the eval set</span></div>
-  <div class="stat"><b>−40%</b><span>cost per AI chat after tuning</span></div>
-  <div class="stat"><b>25 → 15</b><span>model calls per 12-turn chat</span></div>
-  <div class="stat"><b>54 → 56</b><span>eval cases passing, at lower cost</span></div>
-</div>
-
-<div class="scroll"><table><thead><tr><th>At a glance</th><th></th></tr></thead><tbody>
-<tr><td>Users</td><td>Shoppers of a national health-food brand's online store.</td></tr>
-<tr><td>My role</td><td>One of two lead developers, and owner of the AI assistant from spec to launch. I built most of the app's screens from Figma.</td></tr>
-<tr><td>Platforms</td><td>Flutter app (Android, iOS), NestJS backend in front of Shopify, Python AI service.</td></tr>
-<tr><td>Stack</td><td>Flutter, Riverpod, NestJS, Postgres, Redis, FastAPI, LangGraph, Gemini, Milvus, Docker, GitHub Actions.</td></tr>
-</tbody></table></div>
-
-<p><b>What I owned</b></p>
-<ul>
-<li><b>The AI assistant, end to end:</b> scope, 17 tools (search, recommend, cart, orders, recipes), hybrid product search, an hourly catalogue sync, a recipe knowledge base, evals and cost reporting.</li>
-<li><b>App experience:</b> home, category, product, search, cart, onboarding, loyalty, referrals, reviews, wishlist, re-order, order tracking, and the chat and voice screens.</li>
-<li><b>Commerce features:</b> search ranking, recommendations from order history, loyalty, reviews and referrals, and the move to a single checkout.</li>
-<li><b>Early validation:</b> a clickable prototype to agree the flows with the client before engineering started.</li>
-</ul>
-
-<div class="scroll"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody>
-<tr><td>Cap AI cost before launch</td><td>A small model by default, plain product lookups answered without the model, prompt caching, daily and monthly budgets that fall back to normal search, and a kill switch. The assistant can never run up a surprise bill.</td></tr>
-<tr><td>Guardrails over cleverness</td><td>Personal data is masked before it reaches the model, user and cart IDs never come from the model, cart removals ask for confirmation, and a check flags any claim of an action that didn't happen.</td></tr>
-<tr><td>One checkout, not two</td><td>The second checkout provider ignored discount codes, which broke coupons. I removed it rather than patching around it.</td></tr>
-<tr><td>Only show what can ship</td><td>Products appear only if the shopper's pincode warehouse has more than 10 in stock, so nobody orders something that can't arrive.</td></tr>
-<tr><td>Instant cart</td><td>Cart changes show immediately with a 400 ms debounce and roll back if refused, so the app feels fast on slow networks.</td></tr>
-</tbody></table></div>
-
-<!-- ============ MAHJONG ============ -->
-<h3 id="mahjong">Mahjong Circle</h3>
-<p class="eyebrow">Community platform · Mobile, web, admin · Jul–Dec 2026</p>
-<p>A members' community for mahjong players in India. Members sign up with their phone number, book events in their city, read a magazine, browse a product collection, follow a social feed, and learn Taiwanese mahjong with an AI tutor. It has three parts: a Flutter member app (Android, iOS, web), a Node backend, and a web admin panel the team runs everything from.</p>
-
-<div class="stats">
-  <div class="stat"><b>4</b><span>Play Store releases in the first 4 weeks</span></div>
-  <div class="stat"><b>20</b><span>weeks from first commit to full redesign</span></div>
-  <div class="stat"><b>1,000+</b><span>backend tests passing</span></div>
-  <div class="stat"><b>100%</b><span>AI tutor retrieval hit@5</span></div>
-</div>
-
-<div class="scroll"><table><thead><tr><th>At a glance</th><th></th></tr></thead><tbody>
-<tr><td>Users</td><td>Members of a premium mahjong community, and the operations team that runs events, content and outreach.</td></tr>
-<tr><td>My role</td><td>Started the project and led it end to end: scope, specs, backend, admin and app, client communication, releases and handover. Most commits across all three codebases.</td></tr>
-<tr><td>Platforms</td><td>Flutter app (Android, iOS, web), Express + Prisma backend, React admin panel.</td></tr>
-<tr><td>Stack</td><td>Flutter, Riverpod, Node, Express, TypeScript, Prisma, Postgres + pgvector, React, Tailwind, Firebase, Novu, Gemini.</td></tr>
-</tbody></table></div>
-
-<p><b>How it shipped</b></p>
-<div class="scroll"><table><thead><tr><th>When</th><th>What shipped</th></tr></thead><tbody>
-<tr><td>July<br><span class="tag red">Launch</span></td><td>Phone OTP sign-in, guest browsing, events, magazine, voice search, account deletion, store setup. First Play Store release in week 2; four releases by mid-August.</td></tr>
-<tr><td>August<br><span class="tag">Admin</span></td><td>Admin panel from scratch, staff roles (Admin, Editor, Event Manager), waitlists, push notifications, deep links, banners that open any screen, and copy the team can edit without an app release.</td></tr>
-<tr><td>September<br><span class="tag">Growth</span></td><td>First-time guided tour, share links, first-come-first-serve seats, player-level questions, and QR check-in at the door with its own staff role.</td></tr>
-<tr><td>October<br><span class="tag">Learn</span></td><td>Learn Mahjong: a ten-step tutorial, a visual guide, practice tables, scoring pages, and an AI tutor that answers from the rulebook and knows which page the learner is on. Rooms tab and The Circle social feed.</td></tr>
-<tr><td>November<br><span class="tag">Redesign</span></td><td>Event-targeted email and push, broadcasts fixed at scale, the whole app rebuilt to a new Figma design system, and an animated splash.</td></tr>
-<tr><td>December<br><span class="tag">Handover</span></td><td>A full knowledge-transfer document for the incoming PM and engineer: week-by-week history, every screen and admin page, runbooks, open risks and decisions.</td></tr>
-</tbody></table></div>
-
-<div class="scroll"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody>
-<tr><td>Bookings confirmed by hand</td><td>The client wanted to choose who attends. Automatic confirmation was limited to a first-come-first-serve seat count set per event.</td></tr>
-<tr><td>Database changes only add</td><td>No one could inspect production data before a migration, so nothing is ever dropped or renamed. Unused statuses are hidden in the admin instead.</td></tr>
-<tr><td>AI tutor on open-source search</td><td>Local embeddings and reranking with pgvector in the existing database: no paid embedding service and no new infrastructure.</td></tr>
-<tr><td>Score tables joined by code</td><td>Guests at a venue who never booked still need to play, so joining uses an event code and a table code, not a booking.</td></tr>
-<tr><td>Copy editable from the admin</td><td>The team changes headings and prompts without waiting for a store release, and the app falls back to built-in text if a key is missing.</td></tr>
-</tbody></table></div>
-
-<div class="note">
-<p><b>When things broke.</b> In October, bulk RSVP emails were silently rejected because they were sent too fast; I set a pacing rule and checked each delivery. Later the admin's Accept button confirmed members without emailing them; I traced it, fixed it and re-sent the confirmations. In November, push broadcasts failed for everyone once the audience passed 500 devices; I changed them to send in batches.</p>
-</div>
-
-<h2 id="how">How I work</h2>
-<ul>
-<li><b>Every step is checked.</b> Designs against the build, APIs smoke-tested, AI benchmarked against golden datasets, costs capped, all before launch.</li>
-<li><b>A feature ships across every layer at once:</b> app, backend and admin together, never half done.</li>
-<li><b>Verify on the real thing,</b> against a running backend and a real phone, not just a passing type check.</li>
-<li><b>Write it down.</b> Specs before building, decisions with their reasons, and a handover anyone can pick up.</li>
-<li><b>Nothing ships just because it compiles.</b></li>
-</ul>
 
 <footer>
   <span>© 2026 Aryan Sirohi</span>
