@@ -89,34 +89,14 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
   <div>
     <p class="eyebrow">Portfolio · Technical product manager</p>
     <h1>Aryan Sirohi</h1>
-    <p class="m" style="margin:0">I build, and I manage. UI, engineering, AI, clients and team, end to end.</p>
   </div>
 </section>
 
 <p class="lead">I'm a product manager who can build what I spec, and I make sure every step is checked before the next one starts.</p>
 <p>I run products from the first client call to the store release: scoping, specs, design reviews, sprints, QA and launch. Because I also design, write production code and build AI agents, I know what's hard, what's cheap and what's risky before anyone starts, so the plan holds.</p>
 <ul class="chips">
-  <li>esMagico</li><li>BITS Pilani</li><li>Founder, Custos Carson</li>
+  <li>esMagico</li><li>BITS Pilani</li>
 </ul>
-<div class="actions">
-  <a class="btn red" href="#work">See the work</a>
-  <a class="btn" href="https://github.com/sirohiaryan" target="_blank" rel="noopener">GitHub</a>
-</div>
-
-<nav aria-label="Contents">
-  <a href="#skills">Skills</a><a href="#work">My products</a><a href="nutrikorner.html">Tata NutriKorner</a><a href="mahjong-circle.html">Mahjong Circle</a>
-  <button id="themeBtn" aria-label="Toggle light or dark">Light / Dark</button>
-</nav>
-
-<h2 id="skills">What I bring</h2>
-<p class="m">Four hats, one person. I switch between them every day.</p>
-<div class="scroll"><table><thead><tr><th>Area</th><th>Skills</th></tr></thead><tbody>
-<tr><td>Design</td><td>User research and journey mapping, information architecture, user flows, low-fi wireframing, high-fidelity mockups in Figma, interactive prototyping (Figma and Claude Design), design systems and tokens, Figma Dev Mode handoff, usability testing, and UX review against the build.</td></tr>
-<tr><td>Build</td><td>PRDs and technical specs, API contract design (Swagger / OpenAPI), data modelling, system architecture, hands-on Flutter, Node and Python, Postgres, Docker and CI/CD, release planning, smoke and regression testing, and Play Store and TestFlight builds.</td></tr>
-<tr><td>AI</td><td>Defining what the AI should and shouldn't do, RAG and agent workflows (LangGraph), prompt design, golden datasets and evals, LLM-as-judge, cost and latency budgets, guardrails, and benchmarking before launch.</td></tr>
-<tr><td>Manage</td><td>Client communication and expectation setting, scoping and prioritisation, sprint planning, specs for the team, QA triage, stakeholder status reports, and release ownership.</td></tr>
-</tbody></table></div>
-
 <h2 id="work">My products</h2>
 <p class="m">Two products I've taken end to end at esMagico. Open one for the full case study.</p>
 <div class="cards">
@@ -130,7 +110,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
     </div>
   </a>
   <a class="card" href="mahjong-circle.html">
-    <div class="pic text">Mahjong<br>Circle</div>
+    <div class="pic"><img src="assets/mahjong/welcome.jpg" alt="" loading="lazy"><img src="assets/mahjong/practice-table.jpg" alt="" loading="lazy"></div>
     <div class="body">
       <p class="eyebrow">Members' club · iOS, Android, admin</p>
       <h3>Mahjong Circle</h3>
@@ -150,7 +130,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
 (function(){
   var r=document.documentElement;
   try{var t=localStorage.getItem('theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
-  document.getElementById('themeBtn').addEventListener('click',function(){
+  var tb=document.getElementById('themeBtn');if(tb)tb.addEventListener('click',function(){
     var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
     var next=cur==='dark'?'light':'dark';
     r.setAttribute('data-theme',next);

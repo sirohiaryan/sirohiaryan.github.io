@@ -55,9 +55,9 @@ ul,ol{padding-left:22px;margin:0 0 14px} li{margin-bottom:7px} li ul{margin-top:
 .stat span{font-size:13px;color:var(--mute)}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 20px}
 .shots figure{margin:0}
-.shots img{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);background:var(--panel)}
+.shots img{width:100%;display:block;aspect-ratio:390/800;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);background:var(--panel)}
 .shots figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;font-weight:600}
-@media (max-width:600px){.shots{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{scroll-snap-align:start}}
+@media (max-width:600px){.shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{scroll-snap-align:start}}
 .back{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;margin:0 0 18px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
 .card{display:block;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
@@ -95,6 +95,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:v
 <h1 style="margin-top:6px">Mahjong Circle</h1>
 <ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.mahjongcircle.app" target="_blank" rel="noopener">Google Play ↗</a></li><li><a href="https://apps.apple.com/in/app/mahjong-circle/id6790778933" target="_blank" rel="noopener">App Store ↗</a></li></ul>
 <p class="lede">Mahjong Circle is a members-only mahjong club app for HNIs, live on iOS and Android. It has <b>1,000+ HNI members</b> and has run <b>10+ events</b>, built in under five months, from 13 July to 5 December 2026.</p>
+<div class="shots">
+  <figure><img src="assets/mahjong/welcome.jpg" alt="Mahjong Circle welcome screen with Enter the Circle and Explore as Guest" loading="lazy"><figcaption>Welcome</figcaption></figure>
+  <figure><img src="assets/mahjong/sign-up.jpg" alt="Phone number sign-up screen with consent checkbox" loading="lazy"><figcaption>Sign up with OTP</figcaption></figure>
+  <figure><img src="assets/mahjong/rooms.jpg" alt="Rooms tab with the New to Mahjong learning card" loading="lazy"><figcaption>Rooms</figcaption></figure>
+  <figure><img src="assets/mahjong/circle-feed.jpg" alt="The Circle members' feed with a photo post from a club event" loading="lazy"><figcaption>The Circle feed</figcaption></figure>
+  <figure><img src="assets/mahjong/practice-table.jpg" alt="Interactive practice table where the member plays South against three computer players" loading="lazy"><figcaption>Practice table</figcaption></figure>
+  <figure><img src="assets/mahjong/visual-guide.jpg" alt="Visual guide showing bamboo, character, dot, wind and dragon tiles" loading="lazy"><figcaption>Visual tile guide</figcaption></figure>
+  <figure><img src="assets/mahjong/scoring.jpg" alt="Scoring guide explaining how a win is paid" loading="lazy"><figcaption>Scoring guide</figcaption></figure>
+  <figure><img src="assets/mahjong/ai-mentor.jpg" alt="AI mahjong mentor chat panel with suggested rules questions" loading="lazy"><figcaption>AI mahjong mentor</figcaption></figure>
+</div>
 <h2>By the numbers</h2>
 <div class="stats">
   <div class="stat"><b>1,141</b><span>HNI members on iOS and Android</span></div>
